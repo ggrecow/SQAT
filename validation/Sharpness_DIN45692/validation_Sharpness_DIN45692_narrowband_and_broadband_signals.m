@@ -87,7 +87,8 @@ acum_narrowband = [.38 .49 .60 .71 .82 .93 1 1.13 1.26 1.35 1.49 1.64 1.78 2.06 
 
 % generate narrowband signals, set to 4 sone, compute sharpness 
 N_narrow = zeros(1,length(freq_narrowband));
-for i=1:length(freq_narrowband)
+
+for i=length(freq_narrowband):-1:1
 
     % one critical band around the centre frequency, e.g. 920 to 1080 Hz at 1 kHz
     f_lo = z_edges(floor(bark_narrowband(i))+1);
@@ -124,7 +125,8 @@ acum_broadband=[2.7 2.74 2.78 2.85 2.91 2.96 3.05 3.12 3.20 3.3 3.42 3.53 3.69 3
 
 % generate broadband signals, set to 4 sone, compute sharpness 
 N_broad = zeros(1,length(freq_broadband));
-for i=1:length(freq_broadband)
+
+for i=length(freq_broadband):-1:1
 
     % from the lower cutoff frequency fu to 10 kHz
     insig = il_bandpass_noise(freq_broadband(i), f_upper, fa, N);
