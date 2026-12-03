@@ -14,7 +14,7 @@ The codes in this folder explain, with signals generated in the code itself, why
 All codes are self-contained: the signals are generated within each code, so no sound files are needed. Simply run them to reproduce the figures shown below. Set `save_figs = 1` to save the figures in the `figs` folder.
 
 # The full-scale level (dBFS) in SQAT
-In SQAT, the link between the numbers and the sound pressure is given by the **full-scale level**, dBFS: the sound pressure level (SPL), in dB SPL, of a signal with an rms value of 1. The signal in Pa is
+A `.wav` file does not store the sound pressure itself, but numbers between -1 and +1: a value of ±1 is the largest the file can represent, i.e. its *full scale*. In SQAT, the link between these numbers and the sound pressure is given by the **full-scale level**, dBFS: the sound pressure level (SPL), in dB SPL, of a signal with an rms value of 1. The signal in Pa is
 
 $$p(t) = x(t) \cdot p_0 \cdot 10^{\mathrm{dBFS}/20}$$
 
@@ -47,7 +47,7 @@ With $N$ samples in the reference signal, the function computes the rms value of
 
 $$x_\mathrm{ref,rms} = \sqrt{\frac{1}{N} \sum_{n=1}^{N} x_\mathrm{ref}^2[n]}$$
 
-the calibration factor and the calibrated output signal $$p[n]$$, in Pa, are given by
+Then, the calibration factor and the calibrated output signal $p[n]$, in Pa, are given by
 
 $$\mathrm{CalFactor} = \frac{p_0 \cdot 10^{L_\mathrm{ref}/20}}{x_\mathrm{ref,rms}} \qquad p[n] = \mathrm{CalFactor} \cdot x[n]$$
 
@@ -75,7 +75,8 @@ The SPL simply follows the assumed dBFS (a), but the loudness does not (b): it r
 [`ex2_calibrator.m`](ex2_calibrator.m) generates the sound pressure of a calibrator (94 dB SPL, 1 kHz) and of a sound to be measured (500-Hz tone burst, 70 dB SPL). Both are "recorded" by a measurement chain (microphone, amplifier and analog-to-digital converter) whose gain is unknown. Because the level of the calibrator is known, the whole chain can be treated as a black box [1]:
 
 ```matlab
-[p, CalFactor, dBFS] = calibrate(x, x_cal(idx_stable), 94);
+L_cal = 94;                                                     % level of the calibrator (dB SPL)
+[p, CalFactor, dBFS] = calibrate(x, x_cal(idx_stable), L_cal);
 ```
 
 Without calibration, the recording reads about 29 dB too low in this example (this value depends only on the gain chosen for the simulated chain). After calibration, the SPL matches the true level (b). The dBFS returned by `calibrate.m` is the full-scale level of the measurement chain: any other file recorded with the same setup and settings can be converted to Pa using this value.
@@ -113,7 +114,8 @@ A fixed-point `.wav` file (e.g. 16 or 24 bit) can only store values between -1 a
 [`ex4_level_adjustment.m`](ex4_level_adjustment.m) generates a "downloaded" file: a 2.5-s noise burst within a 10-s file, normalized to a peak value of 0.99, as done by many audio editors. Its original level is unknown, so it cannot be recovered. Read with the default dBFS = 94 dB, it yields an arbitrary level (grey in (b)). What can be done is to assume a level, $L_\mathrm{out}$ = 65 dB SPL, and adjust the signal to it, using the signal itself as reference:
 
 ```matlab
-p = calibrate(x, x(idx_burst), 65);  % reference: the noise burst only
+L_out = 65;                             % assumed level (dB SPL)
+p = calibrate(x, x(idx_burst), L_out);  % reference: the noise burst only
 ```
 
 `calibrate.m` sets the rms value of the reference signal to $L_\mathrm{out}$. If the whole file is used as reference, the silence is included in the rms value, and the noise burst ends up 6 dB louder than intended (red in (b)), i.e. $10\log_{10}(10~\mathrm{s} / 2.5~\mathrm{s})$. **Choose the reference part of the signal on purpose.**
