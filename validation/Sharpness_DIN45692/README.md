@@ -16,7 +16,7 @@ Absolute values |  Relative error
  | -------------- | -------------- |
 |![](figs/sharpness_validation_narrowband_and_broadband.png)        | ![](figs/sharpness_validation_narrowband_broadband_error.png)     |
 
-All 41 signals are within the tolerance: the largest deviation is 0.036 acum for the narrowband signals (RMS 0.013 acum) and 0.033 acum for the broadband signals (RMS 0.018 acum).
+All 41 signals are within the tolerance: the largest deviation is 0.035 acum for the narrowband signals and 0.039 acum for the broadband signals.
 
 ## The data set of SQAT v1.x
 Up to SQAT v2.0, the code used the test signals provided in the Zenodo dataset of SQAT v1.0 [(doi:10.5281/zenodo.7933206)](https://doi.org/10.5281/zenodo.7933206). All of them were calibrated against the reference signal, which is a 1 kHz tone at 60 dB SPL instead of the narrowband noise the standard defines (issue [#89](https://github.com/ggrecow/SQAT/issues/89)). As a result, their loudness was 4.1 to 4.5 sone instead of the 4 sone required by the standard (issue [#90](https://github.com/ggrecow/SQAT/issues/90)). The loudness enters the Aures weighting function explicitly. The other two are normalised by it, but the shape of the specific loudness pattern still depends on the level: between 4 and 4.5 sone, the sharpness changes by up to 0.02 acum, against up to 0.08 acum for the Aures weighting function. The Zenodo dataset is kept unchanged, so that the SQAT v1.x results remain reproducible with the code of those versions.
