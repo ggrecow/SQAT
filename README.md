@@ -219,6 +219,8 @@ We would be very happy to know that you find SQAT useful and have used it in you
 
 ## Journal articles
 
+> Yupa-Villanueva, R. M., Merino-Martínez, R., Morin, A., & Snellen, M. (2026). Beamforming-based experimental methodology for drone noise characterization and sound quality assessment. Journal of Sound and Vibration, 120261. DOI: [10.1016/j.jsv.2026.120261](https://doi.org/10.1016/j.jsv.2026.120261)
+
 > Arafat, M., Ishak, I. A., Maruai, N. M., Sakri, F. M., Ismail, M. M., & Ali, M. S. M. (2026). Acoustic perception of bio-inspired unmanned aerial vehicle propellers. Physics of Fluids, 38(7), 078114. DOI: [10.1063/5.0338213](https://doi.org/10.1063/5.0338213)
 
 > Jeong, S., & Ko, J. (2026). Uncertainty quantification and sensitivity analysis of aircraft noise under probabilistic atmospheric conditions. Aerospace Science and Technology, 178, 113111. DOI: [10.1016/j.ast.2026.113111](https://doi.org/10.1016/j.ast.2026.113111)
@@ -234,6 +236,8 @@ We would be very happy to know that you find SQAT useful and have used it in you
 > Lee, H., Ko, J., Seshadri, P., & Rauleder, J. (2026). Bayesian machine learning framework for time-domain prediction of multirotor vehicle noise. The Journal of the Acoustical Society of America, 159(4), 3418–3435. DOI: [10.1121/10.0043469](https://doi.org/10.1121/10.0043469)
 
 ## Conference publications
+
+> Yupa-Villanueva, R. M., Merino-Martínez, R., Morin, A., & Snellen, M. (2026). Sound Quality Directivity Characterization of a Hovering Drone Using Microphone Array Measurements. Proceedings of the 32nd AIAA/CEAS Aeroacoustics Conference. DOI: [10.2514/6.2026-3462](https://doi.org/10.2514/6.2026-3462)
 
 > Fontaine, K., & Rafaely, B. (2026). Annoyance-based beamforming using perceptual covariance weighting. 12th Convention of the European Acoustics Association (Forum Acusticum), 8-12 September 2026, Graz, Austria. [(link)](https://dael.euracoustics.org/confs/fa2026/data/articles/000892.pdf)
 
