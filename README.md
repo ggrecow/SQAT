@@ -245,7 +245,7 @@ We would be very happy to know that you find SQAT useful and have used it in you
 
 > Wanatowicz, J. A., & Merino-Martínez, R. (2026). Preliminary assessment of active noise cancelling techniques for drone acoustic emissions. Quiet Drones 2026 conference. [(link)](https://www.researchgate.net/publication/415138001_Preliminary_assessment_of_active_noise_cancelling_techniques_for_drone_acoustic_emissions)
 
-> Bensignor, I. S., Merino-Martínez, R., & Lima Pereira, L. T. (2026). Psychoacoustic assessment of small-scale propeller noise generation mechanisms. Quiet Drones 2026 conference. [(link)](https://www.researchgate.net/publication/415149816_Psychoacoustic_Assessment_of_Small-Scale_Propeller_Noise_Generation_Mechanisms_Session_Experimental_Aeroacoustic_Measurements_-Laboratory)
+> Bensignor, I. S., Merino-Martínez, R., & Lima Pereira, L. T. (2026). Psychoacoustic assessment of small-scale propeller noise generation mechanisms. Quiet Drones 2026 conference. DOI: [10.17866/rd.salford.34892976](https://doi.org/10.17866/rd.salford.34892976)
 
 > Yupa-Villanueva, R. M., & Merino-Martínez, R. (2026). Influence of propeller designs on the aerodynamic and psychoacoustic characteristics of a quadcopter drone. Quiet Drones 2026 conference. [(link)](https://www.researchgate.net/publication/415137998_Influence_of_Propeller_Designs_on_the_Aerodynamic_and_Psychoacoustic_Characteristics_of_a_Quadcopter_Drone)
 
@@ -381,6 +381,8 @@ We would be very happy to know that you find SQAT useful and have used it in you
 <details>
 <summary><b>Thesis</b></summary>
 <br>
+
+> Zhang, Z. (2026). Towards Aeroacoustic Modelling for Multi-rotor Drones. Doctoral thesis, The Hong Kong University of Science and Technology. DOI: [10.14711/thesis-hdl174912](https://doi.org/10.14711/thesis-hdl174912)
 
 > Schade, S. (2025). Design of low-noise fan engines for urban air mobility and sound quality analysis using virtual flyovers. Doctoral thesis, Technische Universität Berlin. DOI: [10.14279/depositonce-24074](https://doi.org/10.14279/depositonce-24074)
 
