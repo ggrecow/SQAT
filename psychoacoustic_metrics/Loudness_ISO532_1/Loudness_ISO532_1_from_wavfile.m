@@ -64,6 +64,8 @@ function OUT = Loudness_ISO532_1_from_wavfile(wavfilename, dBFS, field, method, 
 %         ** Nmin : minimum of InstantaneousLoudness (sone)
 %         ** Nx : loudness value exceeded during x percent of the time (sone)
 %         ** N_ratio : ratio between N5/N95 ( 1.1 (stationary)> N_ratio > 1.1 (time varying) )
+%       * LLP - equivalent continuous loudness level (phon): energy mean of
+%         InstantaneousLoudnessLevel (see Loudness_ISO532_1)
 %
 %           *** HINT: loudness calculation takes some time to have a steady-response%
 %                     therefore, it is a good practice to consider a time_skip to compute the statistics 

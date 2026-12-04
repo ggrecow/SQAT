@@ -63,6 +63,10 @@ function OUT = Loudness_ISO532_1(insig, fs, field, method, time_skip, show)
 %         ** Nmin : minimum of InstantaneousLoudness (sone)
 %         ** Nx : loudness value exceeded during x percent of the time (sone)
 %         ** N_ratio : ratio between N5/N95 ( 1.1 (stationary)> N_ratio > 1.1 (time varying) )
+%       * LLP - equivalent continuous loudness level (phon): energy mean of
+%         InstantaneousLoudnessLevel (see ISO 532-1:2017, Section 6.4, NOTE).
+%         Like LAeq, it depends on the analysis window: for the same event,
+%         it falls by 3 phon each time the window doubles with silence
 %
 %           *** HINT: loudness calculation takes some time to have a steady-response
 %                     therefore, it is a good practice to consider a time_skip to compute the statistics
@@ -95,9 +99,11 @@ function OUT = Loudness_ISO532_1(insig, fs, field, method, time_skip, show)
 %   method = 1 with time_skip > 0 only. An over-long <time_skip> now raises an
 %   error, as in the reference code (see PR #52)
 %
-%   AI disclosure: modifications performed in August 2026 were assisted 
-%   by Claude Fable 5.1 and Opus 5 (Anthropic). All codes were verified by 
-%   the authors.
+% - Author: Gil Felix Greco, 01.12.2026 - added LLP output (time-varying method)
+%
+%   AI disclosure: modifications performed in August and Dezember 2026 were
+%   assisted by Claude Fable 5.1, Opus 5 and Opus 5.5 (Anthropic). All codes
+%   were verified by the authors.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copyright statement: This file and code is subject to the BSD-3 license in
@@ -763,6 +769,7 @@ if method == 2 % time-varying from audio signal
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
     OUT.N_ratio=OUT.N5/OUT.N95; % ratio between N5/N95 (1.1 (stationary)> N_ratio>1.1 (time varying)
+    OUT.LLP=10*log10( mean( 10.^(LN(idx:end)/10) ) ); % energy mean of loudness level (phon)
 
     %% **********************************************************************
     % show plots (time-varying)

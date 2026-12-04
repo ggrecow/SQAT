@@ -66,7 +66,10 @@ function varargout = SQAT_GUI(files, varargin)
 %
 % Author: Sergio Aguirre and Gil Felix Greco, September 2026
 %
-% AI disclosure: code development in September and October
+% Modified: Gil Felix Greco, 01.12.2026 - unit (phon) of the LLP
+% output of Loudness_ISO532_1
+%
+% AI disclosure: code development from September to December
 % 2026 assisted by Claude Opus 5, Claude Opus 5.5, Claude
 % Sonnet 5 and Claude Fable 5.1 (Anthropic). All codes were
 % verified by the authors.
@@ -4482,6 +4485,7 @@ switch q
     case 'PNLTM', u = 'TPNdB'; return
     case 'time',  u = 's';     return
     case {'N_ratio', 'ScalarPA'}, u = '-'; return
+    case 'LLP',   u = 'phon';  return
 end
 if strcmp(id, 'Do_SLM')
     u = 'dB SPL';                                  % LZeq, LZFmax, TOB: unweighted
