@@ -6,12 +6,13 @@ function OUT = SQAT_GUI_restat(OUT, id, time_skip)
 %
 %   In the time-varying metrics that the psychoacoustic annoyance models
 %   use, time_skip picks the point of the time series where the statistics
-%   start (Loudness_ISO532_1 line 747 for method 2, Roughness_Daniel1997
+%   start (Loudness_ISO532_1 line 753 for method 2, Roughness_Daniel1997
 %   line 273, FluctuationStrength_Osses2016 line 276, Tonality_Aures1985
 %   line 471). The series itself does not depend on it, so the result a
 %   model already holds serves any time_skip once its statistics are redone.
 %
-%   Loudness_ISO532_1 also states N_ratio from N5 and N95 (line 765), and
+%   Loudness_ISO532_1 also states N_ratio from N5 and N95 (line 771) and
+%   LLP from InstantaneousLoudnessLevel (line 772), and
 %   Sharpness_DIN45692 carries the loudness it used, which follows the same
 %   time_skip.
 %
@@ -25,9 +26,11 @@ function OUT = SQAT_GUI_restat(OUT, id, time_skip)
 %
 % Author: Sergio Aguirre and Gil Felix Greco, September 2026
 %
-% AI disclosure: code development in September 2026 assisted
-% by Claude Opus 5 (Anthropic). All codes were verified by
-% the authors.
+% Modified: Gil Felix Greco, 01.12.2026 - LLP of Loudness_ISO532_1
+%
+% AI disclosure: code development in September and December 2026 
+% assisted by Claude Opus 5 and Opus 5.5 (Anthropic). All codes were 
+% verified by the authors.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copyright statement: This file is part of the SQAT toolbox and is subject
@@ -69,7 +72,10 @@ for f = fieldnames(stat)'
 end
 
 if strcmp(id, 'Loudness_ISO532_1')
-    OUT.N_ratio = OUT.N5/OUT.N95;       % Loudness_ISO532_1 line 765
+    OUT.N_ratio = OUT.N5/OUT.N95;       % Loudness_ISO532_1 line 771
+    if isfield(OUT, 'InstantaneousLoudnessLevel')   % Loudness_ISO532_1 line 772
+        OUT.LLP = 10*log10(mean(10.^(OUT.InstantaneousLoudnessLevel(idx:end)/10)));
+    end
 end
 if strcmp(id, 'Sharpness_DIN45692') && isfield(OUT, 'loudness')
     OUT.loudness = SQAT_GUI_restat(OUT.loudness, 'Loudness_ISO532_1', time_skip);
