@@ -5,6 +5,10 @@ In SQAT, an implementation of the loudness model according to ECMA-418-2:2025 [1
 - [Equal-loudness-contours](1_equal_loudness_level_contours)
 - [Comparison with commercial software](2_Loudness_ECMA418_2_software_comparison)
 
+ECMA-418-2:2025 defines no conversion from loudness (sone_HMS) to loudness level. SQAT derives one from the definition of loudness level, as the level of the 1-kHz tone that the model predicts to be equally loud, and verifies it:
+
+- [Loudness level (phon_HMS)](3_loudness_level_sone_to_phon)
+
 # References
 [1] Ecma International. (2025). Psychoacoustic metrics for ITT equipment - Part 2 (methods for describing human perception based on the Sottek Hearing Model) (Standard No. 418-2, 4th Edition/June 2025). [(link)](https://ecma-international.org/wp-content/uploads/ECMA-418-2_4th_edition_june_2025.pdf) (last viewed November 16, 2025)
 
