@@ -81,7 +81,11 @@ The two agree only where loudness doubles every 10 phon: then 10^(L_N/10) is pro
 
 # How to use this code
 
-The test signals are generated in the code, so no extra steps are required. The loudness of all tones is stored in `figs/loudness_1kHz_tone.mat`. On later runs, the script asks whether to load these results or compute them again. Set `save_figs = 1` to save the figures and `bPrintTable = 1` to print the table in the form used by `shmLoudnessLevelTable.m`. After a new table is pasted there, run the script again so that checks 4 and 5 test the new table.
+The test signals are generated in the code, so no extra steps are required. The table used by `shmSone2Phon` and `shmPhon2Sone` is shipped with SQAT in `shmLoudnessLevelTable.m`, and users do not need to run this script to convert loudness. The script verifies that table: checks 4 and 5 compare it with the loudness computed in the run.
+
+The first run computes the loudness of all tones and stores it in `figs/loudness_1kHz_tone.mat` (not tracked in the repository). On later runs, the script asks whether to load these results or compute them again. Set `save_figs = 1` to save the figures.
+
+The table needs to be regenerated only if a change to `Loudness_ECMA418_2` alters the loudness of the 1-kHz tone, which check 4 detects. Then set `bPrintTable = 1`, paste the printed table into `shmLoudnessLevelTable.m`, and run the script again.
 
 # References
 [1] Ecma International. (2025). Psychoacoustic metrics for ITT equipment - Part 2 (methods for describing human perception based on the Sottek Hearing Model) (Standard No. 418-2, 4th Edition/June 2025). [(link)](https://ecma-international.org/wp-content/uploads/ECMA-418-2_4th_edition_june_2025.pdf)
