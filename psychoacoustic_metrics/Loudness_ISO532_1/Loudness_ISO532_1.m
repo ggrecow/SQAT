@@ -101,6 +101,10 @@ function OUT = Loudness_ISO532_1(insig, fs, field, method, time_skip, show)
 %
 % - Author: Gil Felix Greco, 01.12.2026 - added LLP output (time-varying method)
 %
+% - Author: Gil Felix Greco, 16.12.2026 - added the missing 0.0005 sone in the
+%   sone to phon conversion below 1 sone (ISO 532-1:2017, Formula (3)) 
+%   (L643 and L737)   
+%
 %   AI disclosure: modifications performed in August and Dezember 2026 were
 %   assisted by Claude Fable 5.1, Opus 5 and Opus 5.5 (Anthropic). All codes
 %   were verified by the authors.
@@ -636,7 +640,7 @@ for l = 1:NumSamplesLevel
     end
 
     if method==0 || method==1 % stationary method
-        LN = 40 * N.^0.35;
+        LN = 40 * (N + 0.0005).^0.35; % N < 1 sone: ISO 532-1:2017, Formula (3)
         LN( N>=1 ) = 40 + 10*log2( N( N>=1 ) );
         LN( LN < 0 ) = 0;
         LN( LN < 3 ) = 3;
@@ -730,7 +734,7 @@ if method == 2 % time-varying from audio signal
     %  Compute loudness level - conversion from sone to phon
     % ***********************************************************************
 
-    LN = 40 * Total_Loudness.^0.35;
+    LN = 40 * (Total_Loudness + 0.0005).^0.35; % N < 1 sone: ISO 532-1:2017, Formula (3)
     LN( Total_Loudness>=1 ) = 40 + 10*log2( Total_Loudness( Total_Loudness>=1 ) );
     LN( LN < 0 ) = 0;
     LN( LN < 3 ) = 3;
