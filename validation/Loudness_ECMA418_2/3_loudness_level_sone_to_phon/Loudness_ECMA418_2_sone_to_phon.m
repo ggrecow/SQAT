@@ -96,7 +96,7 @@ Lp_vec    = (0:1:130)';      % dB SPL = loudness level (phon): points of the tab
 Lp_off    = (0.5:2:129.5)';  % dB SPL, between the points of the table (check 5)
 
 durations_check = [0.5 1 2]; % s, tone durations computed for check 3
-duration_conv   = 1;           % s, shortest duration tested in check 3 (shorter ones: information only)
+duration_conv   = 1;         % s, shortest duration tested in check 3 (shorter ones: information only)
 Lp_check        = (0:20:120)'; % dB SPL, levels of check 3
 
 tol_cal  = 0.25/100;         % relative tolerance of check 1
@@ -439,8 +439,8 @@ plot(Lp_vec, LN_iso_formula_on_ecma - Lp_vec, '-', 'Color', col_ecma, 'LineWidth
 plot([0 130], [0 0], '--', 'Color', col_iso, 'LineWidth', 1);                                      % no error
 
 xlabel('Loudness level $L_{\mathrm{N}}$ (phon$_{\mathrm{HMS}}$)', 'Interpreter', 'Latex');
-ylabel('$L_{\mathrm{N}}$ from ISO 532-1 formula $- L_{\mathrm{N}}$ (phon)', 'Interpreter', 'Latex');
-
+ylabel('Error of the ISO 532-1 conversion (phon)', 'Interpreter', 'Latex');
+ 
 xlim([0 130]);
 grid on; box on;
 

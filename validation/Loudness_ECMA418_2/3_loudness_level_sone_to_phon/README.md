@@ -70,7 +70,12 @@ All six checks pass:
 
 **phon_HMS and phon of ISO 532-1 are different scales.** Both are anchored to the same 1-kHz tone, so the two models agree on the loudness level of that tone. For any other sound they give different loudness levels, because they model loudness differently. Loudness level makes loudness comparable with level-based metrics (dB, EPNdB) and between models, but only when each model is converted with its own relation.
 
-**Averaging in sone and averaging in phon are no longer the same.** ECMA-418-2 aggregates the time-dependent loudness with a power average, N = (mean N(l)^(1/log10 2))^(log10 2) (Section 8.1.4 of [1]). Under the 10-phon rule of ISO 532-1, L_N = 40 + 10 log2(N), so 10^(L_N/10) = 10^4 N^(1/log10 2). The power average in sone is then exactly the energy mean of the loudness level, as used for LLP [6]. With phon_HMS that identity does not hold. For two segments of equal duration at 2 and 20 sone_HMS, the loudness level of the power-averaged loudness is 95.0 phon_HMS, while the energy mean of the two loudness levels is 95.8 phon_HMS. Convert the single value of the standard to obtain its loudness level, and do not read it as an energy mean of phon_HMS.
+**Averaging in sone and averaging in phon_HMS give different results.** Within the ECMA-418-2 model, there are two ways to obtain one loudness level from the time-dependent loudness, both in phon_HMS:
+
+- convert the single value of the standard, the power average N = (mean N(l)^(1/log10 2))^(log10 2) (Section 8.1.4 of [1]), with `shmSone2Phon`;
+- convert every time step with `shmSone2Phon` and take the energy mean of the loudness levels, 10 log10(mean 10^(L_N(l)/10)), the averaging used for LLP [6].
+
+The two agree only where loudness doubles every 10 phon: then 10^(L_N/10) is proportional to N^(1/log10 2), whose exponent is that of the power average. This holds for ISO 532-1 above 40 phon (Formula (2)), where both ways give the same loudness level. The ECMA-418-2 model needs 12 to 15 phon per doubling, so they differ. For two segments of equal duration at 2 and 20 sone_HMS (53.0 and 98.8 phon_HMS), the power average is 16.2 sone_HMS, or 95.0 phon_HMS, while the energy mean of the two loudness levels is 95.8 phon_HMS. The first is the single value of the standard expressed as a loudness level, and is what SQAT reports. The second is an LLP-like quantity of the ECMA-418-2 model, which no standard defines; the two should not be confused.
 
 **ISO 532-1 computed and formula.** The 1-kHz tone computed with `Loudness_ISO532_1` (circles in the first figure) follows Formulae (1)-(3) closely but not exactly, because the formulae approximate the Zwicker model. Expressed as loudness level, the computed tone lies 0.4 to 0.6 phon below the formulae between 10 and 30 phon, within 0.3 phon between 50 and 110 phon, and 0.7 phon above them at 120 phon. At 130 phon it departs clearly: 654 sone instead of 512 sone, or 3.5 phon. SQAT keeps the formulae for ISO 532-1, as that standard prescribes.
 
@@ -93,3 +98,4 @@ The test signals are generated in the code, so no extra steps are required. The 
 
 # Log
 - Created by Gil Felix Greco (14.12.2026)
+- AI disclosure: development of the codes and of this README assisted by Claude Opus 5.5 (Anthropic). All codes were verified by the authors.
