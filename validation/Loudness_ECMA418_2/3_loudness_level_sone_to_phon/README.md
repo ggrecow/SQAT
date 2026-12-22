@@ -1,6 +1,6 @@
 # Loudness level of the ECMA-418-2 loudness model: from sone_HMS to phon_HMS
 
-ECMA-418-2:2025 [1] gives loudness in sone_HMS and defines no conversion to loudness level. SQAT uses the conversion functions of the RefMap repository [7] (M. Lotinga), as for the rest of its ECMA-418-2 implementation: [`shmSone2Phon`](../../../utilities/ECMA418_2/shmSone2Phon.m) and its inverse [`shmPhon2Sone`](../../../utilities/ECMA418_2/shmPhon2Sone.m), which in SQAT share the lookup table in [`shmLoudnessLevelTable`](../../../utilities/ECMA418_2/shmLoudnessLevelTable.m). This folder explains how the conversion is obtained and verifies it: the script [`Loudness_ECMA418_2_sone_to_phon.m`](Loudness_ECMA418_2_sone_to_phon.m) computes the table, runs six checks with a PASS or FAIL verdict, and prints the table for `shmLoudnessLevelTable`.
+ECMA-418-2:2025 [1] gives loudness in sone_HMS and defines no conversion to loudness level. SQAT uses the conversion functions of the RefMap repository [7], as for the rest of its ECMA-418-2 implementation: [`shmSone2Phon`](../../../utilities/ECMA418_2/shmSone2Phon.m) and its inverse [`shmPhon2Sone`](../../../utilities/ECMA418_2/shmPhon2Sone.m), which in SQAT share the lookup table in [`shmLoudnessLevelTable`](../../../utilities/ECMA418_2/shmLoudnessLevelTable.m). This folder explains how the conversion is obtained and verifies it: the script [`Loudness_ECMA418_2_sone_to_phon.m`](Loudness_ECMA418_2_sone_to_phon.m) computes the table, runs six checks with a PASS or FAIL verdict, and prints the table for `shmLoudnessLevelTable`.
 
 In SQAT, the resulting unit is labelled phon_HMS, by analogy with sone_HMS, tu_HMS and Bark_HMS. **It is not a unit defined by ECMA-418-2.**
 
@@ -10,7 +10,7 @@ ISO 532-1:2017 [2] does define a conversion between loudness and loudness level.
 
 The model of ECMA-418-2 grows faster than the Zwicker model above 40 phon. For a 1-kHz tone it needs about 12 to 15 phon per doubling of loudness from 40 to 100 phon, not 10. Converting sone_HMS with the ISO 532-1 formula therefore gives a wrong loudness level:
 
-| level of the 1-kHz tone (dB SPL) | N (sone_HMS) | phon per doubling | loudness level from the ISO 532-1 formula (phon) |
+| level of the 1-kHz tone = true loudness level (dB SPL) | N (sone_HMS) | phon per doubling | N (sone_HMS) converted with ISO 532-1 Formulae (1)-(3) (phon) |
 | --- | --- | --- | --- |
 | 20 | 0.235 | 7.1 | 24.1 |
 | 40 | 1.000 | 11.8 | 40.0 |
@@ -20,7 +20,7 @@ The model of ECMA-418-2 grows faster than the Zwicker model above 40 phon. For a
 | 120 | 73.5 | 10.5 | 102.0 |
 | 130 | 144 | 10.1 | 111.7 |
 
-The loudness level of a 1-kHz tone is, by definition, its sound pressure level, so the last column should equal the first. The error reaches -15.8 phon at 100 dB SPL and -18.3 phon at 130 dB SPL. Differences of loudness level are wrong too: above 40 phon they are underestimated by up to about 30 %.
+The last column converts the loudness of the second column with the ISO 532-1 formulae (`sone2phon_local`). The loudness level of a 1-kHz tone is, by definition, its sound pressure level, so the last column should equal the first. <!-- The error reaches -15.8 phon at 100 dB SPL and -18.3 phon at 130 dB SPL. Differences of loudness level are wrong too: above 40 phon they are underestimated by up to about 30 %. -->
 
 | Loudness of the 1-kHz tone versus loudness level | Phon per doubling of loudness |
 | -------------- | -------------- |
@@ -81,12 +81,12 @@ All six checks pass:
 
 **Averaging in sone and averaging in phon_HMS give different results.** Within the ECMA-418-2 model, there are two ways to obtain one loudness level from the time-dependent loudness, both in phon_HMS:
 
-- convert the single value of the standard, the power average N = (mean N(l)^(1/log10 2))^(log10 2) (Section 8.1.4 of [1]), with `shmSone2Phon`;
-- convert every time step with `shmSone2Phon` and take the energy mean of the loudness levels, 10 log10(mean 10^(L_N(l)/10)), the averaging used for LLP [6].
+- convert the single value of the standard, the power average N = (mean N(l)^(1/log10 2))^(log10 2) (Section 8.1.4 of [1]), with `shmSone2Phon`. This is the approach defined by ECMA-418-2;
+- convert every time step with `shmSone2Phon` and take the energy mean of the loudness levels, 10 log10(mean 10^(L_N(l)/10)). This is not the approach defined by ECMA-418-2, but the averaging used for LLP in [6].
 
-The two agree only where loudness doubles every 10 phon: then 10^(L_N/10) is proportional to N^(1/log10 2), whose exponent is that of the power average. This holds for ISO 532-1 above 40 phon (Formula (2)), where both ways give the same loudness level. The ECMA-418-2 model needs 12 to 15 phon per doubling, so they differ. For two segments of equal duration at 2 and 20 sone_HMS (53.0 and 98.7 phon_HMS), the power average is 16.2 sone_HMS, or 95.0 phon_HMS, while the energy mean of the two loudness levels is 95.7 phon_HMS. The first is the single value of the standard expressed as a loudness level, and is what SQAT reports. The second is an LLP-like quantity of the ECMA-418-2 model, which no standard defines; the two should not be confused.
+<!-- The two agree only where loudness doubles every 10 phon: then 10^(L_N/10) is proportional to N^(1/log10 2), whose exponent is that of the power average. This holds for ISO 532-1 above 40 phon (Formula (2)), where both ways give the same loudness level. The ECMA-418-2 model needs 12 to 15 phon per doubling, so they differ. For two segments of equal duration at 2 and 20 sone_HMS (53.0 and 98.7 phon_HMS), the power average is 16.2 sone_HMS, or 95.0 phon_HMS, while the energy mean of the two loudness levels is 95.7 phon_HMS. The first is the single value of the standard expressed as a loudness level, and is what SQAT reports. The second is an LLP-like quantity of the ECMA-418-2 model, which no standard defines; the two should not be confused.
 
-**ISO 532-1 computed and formula.** The 1-kHz tone computed with `Loudness_ISO532_1` (circles in the first figure) follows Formulae (1)-(3) closely but not exactly, because the formulae approximate the Zwicker model. Expressed as loudness level, the computed tone lies 0.4 to 0.6 phon below the formulae between 10 and 30 phon, within 0.3 phon between 50 and 110 phon, and 0.7 phon above them at 120 phon. At 130 phon it departs clearly: 654 sone instead of 512 sone, or 3.5 phon. SQAT keeps the formulae for ISO 532-1, as that standard prescribes.
+**ISO 532-1 computed and formula.** The 1-kHz tone computed with `Loudness_ISO532_1` (circles in the first figure) follows Formulae (1)-(3) closely but not exactly, because the formulae approximate the Zwicker model. Expressed as loudness level, the computed tone lies 0.4 to 0.6 phon below the formulae between 10 and 30 phon, within 0.3 phon between 50 and 110 phon, and 0.7 phon above them at 120 phon. At 130 phon it departs clearly: 654 sone instead of 512 sone, or 3.5 phon. SQAT keeps the formulae for ISO 532-1, as that standard prescribes. -->
 
 # How to use this code
 
