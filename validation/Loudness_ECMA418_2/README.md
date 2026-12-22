@@ -5,7 +5,7 @@ In SQAT, an implementation of the loudness model according to ECMA-418-2:2025 [1
 - [Equal-loudness-contours](1_equal_loudness_level_contours)
 - [Comparison with commercial software](2_Loudness_ECMA418_2_software_comparison)
 
-ECMA-418-2:2025 defines no conversion from loudness (sone_HMS) to loudness level. SQAT derives one from the definition of loudness level, as the level of the 1-kHz tone that the model predicts to be equally loud, and verifies it:
+ECMA-418-2:2025 defines no conversion from loudness (sone_HMS) to loudness level. SQAT uses the conversion of the RefMap repository, based on the definition of loudness level as the level of the 1-kHz tone that the model predicts to be equally loud. The following validation explains it and verifies it:
 
 - [Loudness level (phon_HMS)](3_loudness_level_sone_to_phon)
 

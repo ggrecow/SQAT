@@ -1,48 +1,28 @@
 function phon = shmSone2Phon(sone)
 % phon = shmSone2Phon(sone)
 %
-% Returns the loudness level (phon_HMS) of loudness values, in sone_HMS, 
-% according to ECMA-418-2:2025 (Sottek Hearing Model).
-%
-% ECMA-418-2:2025 defines no such conversion. Here, the loudness level of a
-% loudness N is the level of a frontally incident 1-kHz tone that the model
-% predicts to have loudness N (definition of loudness level: ISO 226:2023,
-% 3.3; ISO 532-1:2017, 3.17). The relation of the model is tabulated in
-% shmLoudnessLevelTable.m and interpolated as loudness level versus log2(N)
-% (pchip).
-%
-% The ISO 532-1 conversion (10 phon per doubling of loudness above 40 phon,
-% sone2phon_local.m) does not hold for this model, which needs about 12 to
-% 15 phon per doubling between 40 and 100 phon, and must not be applied to
-% sone_HMS. phon_HMS is a label used in SQAT, not a unit defined by
-% ECMA-418-2.
+% Returns the loudness level(s) in phon corresponding with sensory loudness
+% value(s) in sone, according to the Sottek Hearing Model as defined in
+% ECMA-418-2:2025.
 %
 % Inputs
 % ------
-% sone : array of any size
-%   loudness (sone_HMS)
+% sone : float or array of floats
+%   Loudness value(s), which must always be positive.
 %
 % Returns
 % -------
-% phon : array, size of sone
-%   loudness level (phon_HMS)
-%   - below the table, including sone = 0: lowest level of the table
-%     (0 phon_HMS). The model gives a loudness above zero for any sound
-%     that is not digital silence (0.013 sone_HMS for a 0-dB tone), so
-%     quiet passages and fades fall here as well as silence. The floor
-%     keeps time-dependent loudness levels finite.
-%   - above the table (130 phon_HMS), negative or NaN: NaN. The table is
-%     not extrapolated.
-%   See validation/Loudness_ECMA418_2/3_loudness_level_sone_to_phon/README.md
-
+% 
+% phon : float or array of floats
+%   Loudness level(s) corresponding with input sone.
+%
 % Assumptions
 % -----------
-% The input loudness values must be based on the ECMA-418-2:2025 model, 
-% in sone_HMS (see <Loudness_ECMA418_2.m>). 
-% Loudness level is defined by the frontal tone, so the same table converts
-% loudness computed for any sound field (free-frontal or diffuse), and any
-% loudness value (time-dependent, power-averaged single value, per ear or
-% combined binaural).
+% The input sone value(s) represents loudness according to the Sottek
+% Hearing Model. The output phon is returned based on linear
+% interpolation between sone-to-phon values calculated at discrete
+% free-field sound pressure levels. Values outside the discrete range are
+% extrapolated.
 %
 % Requirements
 % ------------
@@ -50,38 +30,56 @@ function phon = shmSone2Phon(sone)
 %
 % Ownership and Quality Assurance
 % -------------------------------
-% Author: Gil Felix Greco, 14.12.2026
-% Institution: Technische Universität Braunschweig
+% Author: Mike JB Lotinga (m.j.lotinga@edu.salford.ac.uk)
+% Institution: University of Salford
 %
-% This function is part of SQAT and is not part of the original RefMap
-% implementation of ECMA-418-2:2025. Derivation and verification:
-% validation/Loudness_ECMA418_2/3_loudness_level_sone_to_phon.
+% Date created: 08/12/2025
+% Date last modified: 19/03/2026
+% MATLAB version: 2023b
 %
-% AI disclosure: developed in December 2026 with assistance from Claude
-% Opus 5.5 (Anthropic). All codes were verified by the authors.
+% Copyright statement: This file and code is part of work undertaken within
+% the RefMap project (www.refmap.eu), and is subject to GPL-3.0 license,
+% as detailed in the original code repository
+% (https://github.com/acoustics-code-salford/refmap-psychoacoustics). 
+% See also <licenses/gpl-3.0.txt> file in the SQAT repository root.
 %
-% Copyright statement: This file is part of the SQAT toolbox and is subject
-% to the GPL-3.0 license, as detailed in <licenses/gpl-3.0.txt> in the SQAT
-% repository root.
+% Modified by Gil Felix Greco (Technische Universität Braunschweig),
+% 17/12/2026: lookup table moved to shmLoudnessLevelTable.m, shared by
+% shmSone2Phon and shmPhon2Sone, with values computed in SQAT on the same
+% grid (within 0.05 % of the original values in loudness).
+% AI disclosure: modification developed with assistance from Claude
+% Opus 5.5 (Anthropic) and verified by the author.
 %
-% As per the licensing information, this file is provided "as is", WITHOUT
-% WARRANTY OF ANY KIND, express or implied, including but not limited to the
-% warranties of MERCHANTABILITY and FITNESS FOR A PARTICULAR PURPOSE.
+% As per the licensing information, please be aware that this code is
+% WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 %
 % Checked by:
 % Date last checked:
 %
+%% Arguments validation
+    arguments (Input)
+        sone (:, :) double {mustBeInRange(sone, 0, 200)}
+    end
 
-[LpTable, NTable] = shmLoudnessLevelTable;
+%% Load lookup table
+[phonRange, soneRange] = shmLoudnessLevelTable;  % lookup table (shared)
 
-phon = nan(size(sone));
+if ismatrix(sone)  % flatten matrix to vector
+    phonReshape = true;
+    soneSize = size(sone);
+    sone = sone(:);
+end
 
-% below the table (quiet passages, silence): floor at the lowest level
-idxLow = sone >= 0 & sone < NTable(1);
-phon(idxLow) = LpTable(1);
+phon = -Inf(size(sone));
 
-% within the table
-idx = sone >= NTable(1) & sone <= NTable(end);
-phon(idx) = interp1(log2(NTable), LpTable, log2(sone(idx)), 'pchip');
+mask = sone ~= 0;
+
+phon(mask) = interp1(soneRange, phonRange, sone(mask), 'linear', 'extrap');
+
+if phonReshape  % reshape matrix to vector
+    phon = reshape(phon, soneSize);
+end
 
 end
+
